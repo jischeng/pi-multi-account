@@ -1,17 +1,17 @@
 {
-  "name": "pi-multi-account",
-  "version": "1.20.0",
-  "description": "Automatic multi-account failover & rotation for Pi Agent across Anthropic (Claude), OpenAI/ChatGPT Codex, Kimi For Coding, Cursor, Qwen/Alibaba, and Ollama. Auto-discovers authenticated accounts, grows the rotation on login, and drops accounts on logout, expiry, or quota/rate-limit errors",
+  "name": "@jischeng/pi-multi-account",
+  "version": "1.20.1",
+  "description": "Subagent-safe multi-account failover and rotation for Pi Agent",
   "type": "module",
   "license": "MIT",
   "author": "sars267",
-  "homepage": "https://github.com/Sarrius/pi-multi-account#readme",
+  "homepage": "https://github.com/jischeng/pi-multi-account#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Sarrius/pi-multi-account.git"
+    "url": "git+https://github.com/jischeng/pi-multi-account.git"
   },
   "bugs": {
-    "url": "https://github.com/Sarrius/pi-multi-account/issues"
+    "url": "https://github.com/jischeng/pi-multi-account/issues"
   },
   "keywords": [
     "pi-package",

@@ -1,4 +1,6 @@
-# pi-multi-account
+# @jischeng/pi-multi-account
+
+Subagent-safe distribution of [Sarrius/pi-multi-account](https://github.com/Sarrius/pi-multi-account), preserving the upstream MIT license and adding strict `pi-subagents` child model isolation.
 
 Automatic multi-account failover & rotation for [Pi Agent](https://pi.dev/), across **Anthropic (Claude)**, **OpenAI / ChatGPT Codex**, **Kimi For Coding**, **Cursor**, **Qwen / Alibaba**, and **Ollama**.
 
@@ -20,7 +22,7 @@ When the account you are using hits a quota or rate limit, `pi-multi-account` tr
 ## Install
 
 ```bash
-pi install npm:pi-multi-account
+pi install npm:@jischeng/pi-multi-account
 ```
 
 Restart Pi or run `/reload` after installation.
@@ -154,6 +156,10 @@ A default config is created at `~/.pi/agent/provider-failover.json` on first run
 | `preferredModels` | `{}` | Optional manual strongest-first override per family; when present it wins over live catalog priority. |
 
 State (cooldowns, invalidations, recent switches, credential-free Codex model catalogs, and an in-session pending resume marker) is persisted to `~/.pi/agent/provider-failover-state.json`. Pending work is deliberately discarded when the session closes or a different session starts.
+
+### pi-subagents compatibility
+
+`pi-subagents` marks native child processes with `PI_SUBAGENT_CHILD=1` and owns their explicit model plus `fallbackModels` chain. In those children this extension stays loaded only for provider/account registration, OAuth request shaping, and catalog support. It deliberately does **not** restore the interactive process's remembered model, persist the child's model as a user preference, switch models, queue work, or auto-continue after errors. The original provider error is returned unchanged so the parent runner can advance its verified fallback chain without a second router competing for model identity.
 
 ## Staying unstuck (resilience)
 

@@ -4,12 +4,14 @@ import { join } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
-const packed = JSON.parse(execFileSync(npm, ["pack", "--dry-run", "--json"], {
+const packOutput = JSON.parse(execFileSync(npm, ["pack", "--dry-run", "--json"], {
 	cwd: root,
 	encoding: "utf8",
 	stdio: ["ignore", "pipe", "inherit"],
 }));
-if (!Array.isArray(packed) || packed.length !== 1 || !Array.isArray(packed[0]?.files)) {
+// npm <=10 returns an array; npm 11 returns an object keyed by package name.
+const packed = Array.isArray(packOutput) ? packOutput : Object.values(packOutput ?? {});
+if (packed.length !== 1 || !Array.isArray(packed[0]?.files)) {
 	throw new Error("npm pack did not return one package manifest");
 }
 const names = packed[0].files.map((file) => file.path);
